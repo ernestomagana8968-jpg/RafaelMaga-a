@@ -1,0 +1,325 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{geometry}
+
+\geometry{letterpaper, margin=2.5cm}
+
+\title{Proyecto de Estadística con Python y LaTeX}
+\author{Rafael}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+% =====================================================
+% INTRODUCCIÓN
+% =====================================================
+
+\section{Introducción}
+
+En este proyecto se desarrolló un análisis estadístico utilizando Python y LaTeX con una base de datos de indicadores de Estados Unidos. 
+
+Se trabajaron:
+\begin{itemize}
+    \item Medidas de tendencia central
+    \item Medidas de dispersión
+    \item Probabilidad
+    \item Distribuciones probabilísticas
+    \item Distribución normal
+    \item Índices de medición
+\end{itemize}
+
+Python permitió automatizar cálculos y generar gráficas, mientras que LaTeX facilitó la elaboración profesional del reporte.
+
+% =====================================================
+% PUNTO 1
+% =====================================================
+
+\section{Medidas de tendencia central}
+
+\subsection{Datos no agrupados}
+
+Las medidas de tendencia central obtenidas fueron:
+
+\begin{itemize}
+    \item Media
+    \item Mediana
+    \item Moda
+\end{itemize}
+
+\subsection{Media aritmética}
+
+\[
+\bar{x} = \frac{\sum x_i}{n}
+\]
+
+\subsection{Mediana}
+
+Es el valor central de un conjunto de datos ordenados.
+
+\subsection{Moda}
+
+Es el valor que más se repite.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{histograma_no_agrupados.png}
+    \caption{Histograma de datos no agrupados}
+\end{figure}
+
+\subsection{Datos agrupados}
+
+La media agrupada se calculó mediante:
+
+\[
+\bar{x} = \frac{\sum f_i m_i}{\sum f_i}
+\]
+
+Donde:
+
+\begin{itemize}
+    \item \(f_i\) = frecuencia
+    \item \(m_i\) = marca de clase
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{grafica_agrupados.png}
+    \caption{Frecuencias agrupadas}
+\end{figure}
+
+% =====================================================
+% PUNTO 2
+% =====================================================
+
+\section{Medidas de dispersión}
+
+Se analizaron datos de natalidad masculina entre 2015 y 2020.
+
+\subsection{Rango}
+
+\[
+R = x_{max} - x_{min}
+\]
+
+\subsection{Rango intercuartílico}
+
+\[
+RIC = Q_3 - Q_1
+\]
+
+\subsection{Varianza}
+
+\[
+s^2 = \frac{\sum (x_i - \bar{x})^2}{n-1}
+\]
+
+\subsection{Desviación estándar}
+
+\[
+s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n-1}}
+\]
+
+\subsection{Desviación media}
+
+\[
+DM = \frac{\sum |x_i - \bar{x}|}{n}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{natalidad_masculina.png}
+    \caption{Natalidad masculina 2015-2020}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{boxplot_natalidad.png}
+    \caption{Boxplot de natalidad masculina}
+\end{figure}
+
+% =====================================================
+% PUNTO 3
+% =====================================================
+
+\section{Probabilidad}
+
+Se realizó un diagrama de Venn utilizando homicidios masculinos entre 1990 y 2010.
+
+\subsection{Fórmula de probabilidad}
+
+\[
+P(A \cup B) = P(A) + P(B) - P(A \cap B)
+\]
+
+\subsection{Interpretación}
+
+Se definieron dos conjuntos:
+
+\begin{itemize}
+    \item Conjunto A: años de 1990 a 2000
+    \item Conjunto B: años de 2000 a 2010
+\end{itemize}
+
+El año 2000 pertenece a ambos conjuntos y representa la intersección.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{venn_homicidios_masculinos.png}
+    \caption{Diagrama de Venn}
+\end{figure}
+
+% =====================================================
+% PUNTO 4
+% =====================================================
+
+\section{Distribuciones de probabilidad con VAD}
+
+\subsection{Distribución Binomial}
+
+Se analizó la probabilidad de registrar exactamente 3 reducciones en emisiones de CO2 entre 2000 y 2005.
+
+\[
+P(X=x)=\binom{n}{x}p^x(1-p)^{n-x}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{binomial.png}
+    \caption{Distribución Binomial}
+\end{figure}
+
+\subsection{Distribución de Poisson}
+
+Se calculó la probabilidad de registrar exactamente una tasa de homicidios usando \(\lambda = 5\).
+
+\[
+P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{poisson.png}
+    \caption{Distribución de Poisson}
+\end{figure}
+
+\subsection{Distribución Hipergeométrica}
+
+Se estudió la probabilidad de que en 3 años exista crecimiento en indicadores masculinos.
+
+\[
+P(X=x)=\frac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{hipergeometrica.png}
+    \caption{Distribución Hipergeométrica}
+\end{figure}
+
+% =====================================================
+% PUNTO 5
+% =====================================================
+
+\section{Distribución de probabilidad VAC}
+
+\subsection{Distribución estándar}
+
+Se calculó la probabilidad de que las exportaciones de productos de alta tecnología se encuentren entre 15\% y 25\% del total manufacturero.
+
+\[
+P(a<X<b)=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right)
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{distribucion_normal.png}
+    \caption{Distribución normal}
+\end{figure}
+
+\subsection{Distribución normal estándar}
+
+Se compararon dos indicadores usando valores estandarizados Z.
+
+\[
+Z=\frac{X-\mu}{\sigma}
+\]
+
+\begin{itemize}
+    \item Homicidios: \(Z = 1.85\)
+    \item Tierras cultivables: \(Z = -1.15\)
+\end{itemize}
+
+La tasa de homicidios presentó mayor alejamiento del promedio histórico y se ubicó por encima de la media.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{z_scores.png}
+    \caption{Comparación de valores Z}
+\end{figure}
+
+% =====================================================
+% PUNTO 6
+% =====================================================
+
+\section{Índices de medición}
+
+\subsection{Índice de Paasche}
+
+Se calculó la devaluación del dólar entre 2019 y 2020.
+
+\[
+P_P=\frac{\sum p_1 q_1}{\sum p_0 q_1}\times100
+\]
+
+\subsection{Índice de Laspeyres}
+
+Se estudió la variación del gasto de consumo final de los hogares entre 2019 y 2020.
+
+\[
+P_L=\frac{\sum p_1 q_0}{\sum p_0 q_0}\times100
+\]
+
+\subsection{Índice de Fisher}
+
+Se calculó la variación general de precios usando los índices anteriores.
+
+\[
+P_F=\sqrt{P_P\times P_L}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{indices_medicion.png}
+    \caption{Comparación de índices}
+\end{figure}
+
+% =====================================================
+% CONCLUSIÓN
+% =====================================================
+
+\section{Conclusión}
+
+El uso de Python permitió automatizar cálculos estadísticos complejos mediante programación, facilitando el análisis de indicadores económicos y sociales.
+
+La combinación de Python con LaTeX permitió generar un reporte profesional con fórmulas matemáticas, gráficas y análisis estadísticos organizados correctamente.
+
+Los métodos utilizados ayudaron a comprender:
+\begin{itemize}
+    \item el comportamiento de los datos,
+    \item la dispersión estadística,
+    \item la probabilidad,
+    \item las distribuciones probabilísticas,
+    \item y la variación de indicadores económicos.
+\end{itemize}
+
+\end{document}
